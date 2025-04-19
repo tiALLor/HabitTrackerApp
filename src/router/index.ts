@@ -20,6 +20,12 @@ const router = createRouter({
       name: 'habits',
       component: () => import('../views/HabitsView.vue'),
     },
+
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'notFound',
+      component: () => import('../views/NotFoundView.vue'),
+    },
   ],
 });
 

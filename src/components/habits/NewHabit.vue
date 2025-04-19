@@ -2,18 +2,20 @@
 import { ref } from 'vue';
 import useHabitsStore from '@/stores/habits';
 import { setError } from '@/stores/errors';
+import type { Ref } from 'vue';
 
 const habitsStore = useHabitsStore();
 
-const habitInput = ref(null);
+const habitInput: Ref<string | null> = ref(null);
 
 function addHabit() {
-  if (!habitInput.value.trim()) {
+  const name = habitInput.value?.trim();
+  if (!name) {
     habitInput.value = '';
     setError(new Error("Habit name can't be empty"));
     return;
   }
-  habitsStore.addHabit(habitInput.value.trim());
+  habitsStore.addHabit(name);
   habitInput.value = '';
 }
 
@@ -38,7 +40,6 @@ input {
   border-radius: 10px;
   padding: 0.3rem;
   margin: 1rem;
-  margin-top: 2rem;
   border: 2px solid rgb(62 49 107);
   min-width: 20rem;
 }
@@ -46,10 +47,9 @@ input {
 @media (width <= 600px) {
   input {
     font-size: 1rem;
-    border-radius: 10px;
+    border-radius: 20px;
     padding: 0.3rem;
     margin: 1rem;
-    margin-top: 2rem;
     border: 2px solid rgb(62 49 107);
     min-width: 17rem;
   }

@@ -3,9 +3,18 @@ import { defineStore } from 'pinia';
 import { v4 as uuid4 } from 'uuid';
 import { setError } from './errors';
 import useHabitRecordsStore from './habitRecords';
+import type { Ref } from 'vue';
+
+type Habit = {
+  id: string;
+  name: string;
+  isActive: boolean;
+  targetPerWeek: number;
+  iconUrl: string;
+};
 
 const useHabitsStore = defineStore('habits', () => {
-  const habits = ref([]);
+  const habits: Ref<Array<Habit>> = ref([]);
 
   const habitRecordsStore = useHabitRecordsStore();
 
@@ -17,7 +26,9 @@ const useHabitsStore = defineStore('habits', () => {
       const data = localStorage.getItem('habits');
       habits.value = data ? JSON.parse(data) : [];
     } catch (error) {
-      setError(new Error(`Habits data from Local storage were not loaded: ${error}`));
+      setError(
+        new Error(`Habits data from Local storage were not loaded: ${error}`)
+      );
     }
   }
 
@@ -35,26 +46,32 @@ const useHabitsStore = defineStore('habits', () => {
     return result;
   }
 
-  function setActiveHabit(habit, newValue) {
+  function setActiveHabit(habit: Habit, newValue: boolean) {
     habit.isActive = newValue;
     saveHabitsToLS();
   }
 
-  function setHabitName(habit, newValue) {
+  function setHabitName(habit: Habit, newValue: string) {
     habit.name = newValue;
     saveHabitsToLS();
   }
 
-  function removeHabit(habitId) {
+  function removeHabit(habitId: string) {
     habits.value = habits.value.filter(habit => habit.id !== habitId);
     saveHabitsToLS();
     habitRecordsStore.removeHabitRecord(habitId);
   }
 
-  function addHabit(habitName, targetPerWeek = 0, iconUrl = '') {
+  function addHabit(habitName: string, targetPerWeek = 0, iconUrl = '') {
     if (!habitNames.value.includes(habitName)) {
       const habitId = uuid4();
-      const habit = { id: habitId, name: habitName, isActive: true, targetPerWeek, iconUrl };
+      const habit = {
+        id: habitId,
+        name: habitName,
+        isActive: true,
+        targetPerWeek,
+        iconUrl,
+      };
       habits.value = [...habits.value, habit];
       saveHabitsToLS();
       habitRecordsStore.addHabit(habitId);

@@ -23,6 +23,14 @@ const isActive = computed({
   set: newValue => emit('update_isActive', newValue),
 });
 
+function handleNameUpdate(event: KeyboardEvent) {
+  const target = event.target as HTMLInputElement;
+  if (target?.value) {
+    emit('update_name', target.value);
+    isEdit.value = !isEdit.value;
+  }
+}
+
 const inputRef = ref(null);
 
 // Detect click outside the input field
@@ -48,9 +56,7 @@ onClickOutside(inputRef, () => {
       name="edit_habit_name"
       ref="inputRef"
       :value="props.habit.name"
-      @keyup.enter="
-        ($emit('update_name', $event.target.value), (isEdit = !isEdit))
-      "
+      @keyup.enter="handleNameUpdate"
     />
   </td>
   <td>
@@ -72,11 +78,11 @@ onClickOutside(inputRef, () => {
 
 <style scoped>
 .disabled {
-  color: rgb(69 68 68);
+  color: var(--color-background-gray);
 }
 
 button {
-  background-color: rgb(105 166 126);
+  background-color: var(--color-green-2);
   border: none;
   border-radius: 1rem;
   padding: 0.3rem;
@@ -111,10 +117,9 @@ input {
 
 .slider {
   position: absolute;
-
-  /* cursor: pointer; */
+  cursor: pointer;
   inset: 0;
-  background-color: rgb(69 68 68);
+  background-color: var(--color-background-gray);
   transition: 0.4s;
 }
 
@@ -130,11 +135,11 @@ input {
 }
 
 input:checked + .slider {
-  background-color: rgb(105 166 126);
+  background-color: var(--color-green-2);
 }
 
 input:focus + .slider {
-  box-shadow: 0 0 1px rgb(105 166 126) 196F3;
+  box-shadow: 0 0 1px var(--color-green-2);
 }
 
 input:checked + .slider::before {

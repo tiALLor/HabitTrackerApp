@@ -9,14 +9,14 @@ const habitsStore = useHabitsStore();
 
 const route = useRoute();
 
-const date = ref(route.params.day);
+const date = ref(route.params.day as string);
 
 const hasHabits = computed(() => habitsStore.getActiveHabits().length > 0);
 
 const isFutureDate = computed(() => stringToDate(date.value) > new Date());
 
 watchEffect(() => {
-  date.value = route.params.day;
+  date.value = route.params.day as string;
 });
 </script>
 
@@ -40,7 +40,7 @@ watchEffect(() => {
 
 <style scoped>
 .red {
-  color: red;
+  color: var(--color-text-red-1);
   text-align: center;
 }
 </style>

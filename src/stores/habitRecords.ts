@@ -1,9 +1,15 @@
 import { ref, computed } from 'vue';
 import { defineStore } from 'pinia';
 import { setError } from './errors';
+import type { Ref } from 'vue';
+
+type HabitRecord = {
+  id: string;
+  records: Array<string>;
+};
 
 const useHabitRecordsStore = defineStore('habitRecords', () => {
-  const habitRecords = ref([]);
+  const habitRecords: Ref<Array<HabitRecord>> = ref([]);
 
   const habitRecordIds = computed(() => {
     try {
@@ -19,7 +25,11 @@ const useHabitRecordsStore = defineStore('habitRecords', () => {
       const data = localStorage.getItem('habitRecords');
       habitRecords.value = data ? JSON.parse(data) : [];
     } catch (error) {
-      setError(new Error(`Habit records data from Local storage were not loaded: ${error}`));
+      setError(
+        new Error(
+          `Habit records data from Local storage were not loaded: ${error}`
+        )
+      );
     }
   }
 
@@ -31,23 +41,29 @@ const useHabitRecordsStore = defineStore('habitRecords', () => {
     localStorage.setItem('habitRecords', JSON.stringify(habitRecords.value));
   }
 
-  function removeHabitRecord(habitId) {
-    habitRecords.value = habitRecords.value.filter(habitRecord => habitRecord.id !== habitId);
+  function removeHabitRecord(habitId: string) {
+    habitRecords.value = habitRecords.value.filter(
+      habitRecord => habitRecord.id !== habitId
+    );
     saveHabitRecordsToLS();
   }
 
-  function addHabit(habitId, records = []) {
+  function addHabit(habitId: string, records = []) {
     try {
       if (!habitRecordIds.value.includes(habitId)) {
         const habit = { id: habitId, records };
         habitRecords.value = [...habitRecords.value, habit];
         saveHabitRecordsToLS();
       } else {
-        setError(new Error('Habit record with the same name is already in habits!'));
+        setError(
+          new Error('Habit record with the same name is already in habits!')
+        );
       }
     } catch (error) {
       setError(
-        new Error(`Habit (in habitRecords) could not be added, ${error}, resetting storage`),
+        new Error(
+          `Habit (in habitRecords) could not be added, ${error}, resetting storage`
+        )
       );
       const habit = { id: habitId, records };
       habitRecords.value = [habit];
@@ -55,12 +71,19 @@ const useHabitRecordsStore = defineStore('habitRecords', () => {
     }
   }
 
-  function isDone(habitId, date) {
-    const habitRecord = habitRecords.value.find(habit => habit.id === habitId);
-    return habitRecord.records.includes(date);
+  function isDone(habitId: string, date: string): boolean {
+    const habitRecord: HabitRecord | undefined = habitRecords.value.find(
+      habit => habit.id === habitId
+    );
+    if (!habitRecord) {
+      throw new Error(
+        '"isDone" check failed, Habit could not be found, data are corrupt'
+      );
+    }
+    return habitRecord ? habitRecord.records.includes(date) : false;
   }
 
-  function addHabitDate(habitId, date) {
+  function addHabitDate(habitId: string, date: string) {
     try {
       const newHabitRecords = habitRecords.value.map(habit => {
         if (habit.id === habitId && !habit.records.includes(date)) {
@@ -76,12 +99,14 @@ const useHabitRecordsStore = defineStore('habitRecords', () => {
     }
   }
 
-  function removeHabitDate(habitId, record) {
+  function removeHabitDate(habitId: string, date: string) {
     try {
-      const habit = habitRecords.value.find(habitRecord => habitRecord.id === habitId);
+      const habit = habitRecords.value.find(
+        habitRecord => habitRecord.id === habitId
+      );
 
-      if (habit && habit.records.includes(record)) {
-        habit.records.splice(habit.records.indexOf(record), 1);
+      if (habit && habit.records.includes(date)) {
+        habit.records.splice(habit.records.indexOf(date), 1);
 
         // Force Vue reactivity to detect changes by creating a new reference
         habitRecords.value = [...habitRecords.value];

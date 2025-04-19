@@ -13,7 +13,7 @@ habitRecordsStore.getHabitRecordsFromLS();
 
 <template>
   <header>
-    <div>
+    <div class="centered">
       <h1>Habit Tracker App</h1>
     </div>
 
@@ -63,16 +63,11 @@ nav a:first-of-type {
 .container-main {
   display: inline-flex;
   place-items: center;
-
-  /* flex-direction: column;
-  flex-wrap: nowrap; */
+  flex-flow: column nowrap;
 }
 
 .container {
   display: inline-flex;
-
-  /* flex-direction: row;
-  flex-wrap: nowrap; */
   flex-flow: row wrap-reverse;
 }
 
@@ -81,6 +76,10 @@ nav a:first-of-type {
   place-items: center;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px;
+}
+
+.centered {
+  text-align: center;
 }
 
 @media (width >= 768px) {

@@ -12,7 +12,7 @@ watch(errorCurrent, () => {
 <template>
   <div v-if="isDisplayed" class="error-toast">
     <button type="button" @click="isDisplayed = false">✖️</button>
-    {{ errorCurrent.message }}
+    {{ errorCurrent?.message }}
   </div>
 </template>
 

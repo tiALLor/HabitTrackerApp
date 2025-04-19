@@ -5,25 +5,26 @@ import useHabitsStore from '@/stores/habits';
 import useHabitRecordsStore from '@/stores/habitRecords';
 import { addDays, subDays, format } from 'date-fns';
 import { Bubble } from 'vue-chartjs';
+
 import {
   Chart as ChartJS,
   Title,
   Tooltip,
   Legend,
   PointElement,
-  LinearScale,
+  BubbleController,
   CategoryScale,
-  TimeScale,
+  type ChartOptions,
+  type BubbleDataPoint,
 } from 'chart.js';
 
 ChartJS.register(
   Title,
   Tooltip,
   Legend,
+  BubbleController,
   PointElement,
-  LinearScale,
-  CategoryScale,
-  TimeScale
+  CategoryScale
 );
 
 const habitsStore = useHabitsStore();
@@ -31,10 +32,10 @@ const habitRecordsStore = useHabitRecordsStore();
 
 const route = useRoute();
 
-const date = ref(route.params.day);
+const date = ref(route.params.day as string);
 
 watchEffect(() => {
-  date.value = route.params.day;
+  date.value = route.params.day as string;
 });
 
 const screenWidth = ref(window.innerWidth);
@@ -79,28 +80,54 @@ const dateListAsStr = computed(() =>
   dateList.value.map(d => format(d, 'yyyy-MM-dd'))
 );
 
+type HabitResult = {
+  x: string;
+  y: string;
+  r: number;
+};
+
 const habitRecordsDataForChart = computed(() => {
-  let data = habitsStore.getActiveHabits().flatMap(habit => {
-    const habitData = habitRecordsStore.habitRecords.find(
-      h => h.id === habit.id
+  function getHabitRecords(habitId: string) {
+    return (
+      habitRecordsStore.habitRecords.find(h => h.id === habitId)?.records || []
     );
-    const records = habitData?.records || [];
+  }
 
-    const habitDateRecordsForChart = records
-      .filter(d => dateListAsStr.value.includes(d))
-      .map(d => ({ x: d, y: habit.name.toUpperCase(), r: bubbleSize.value }));
+  function mapRecordsToChartPoints(
+    habitName: string,
+    records: string[]
+  ): HabitResult[] {
+    const filtered = records.filter(d => dateListAsStr.value.includes(d));
+    const name = habitName.toUpperCase();
 
-    return habitDateRecordsForChart.length > 0
-      ? habitDateRecordsForChart
-      : [{ x: null, y: habit.name.toUpperCase() }];
-  });
-  data = data.concat(
+    if (filtered.length > 0) {
+      return filtered.map(d => ({
+        x: d,
+        y: name,
+        r: bubbleSize.value,
+      }));
+    }
+
+    return [{ x: 'Dates', y: name, r: 0 }];
+  }
+
+  function getHabitDataForChart(): HabitResult[] {
+    return habitsStore.getActiveHabits().flatMap(habit => {
+      const records = getHabitRecords(habit.id);
+      return mapRecordsToChartPoints(habit.name, records);
+    });
+  }
+
+  const data: Array<HabitResult> = getHabitDataForChart();
+
+  const result = data.concat(
     dateListAsStr.value.map(dateStr => ({
       x: dateStr, // Every date in the week
-      y: null,
+      y: '',
+      r: 0,
     }))
   );
-  return data;
+  return result;
 });
 
 // data for bubble chart
@@ -108,15 +135,20 @@ const chartData = computed(() => ({
   datasets: [
     {
       label: 'History of your habits',
-      data: habitRecordsDataForChart.value,
+      data: habitRecordsDataForChart.value as unknown as BubbleDataPoint[],
       backgroundColor: 'rgba(250, 250, 250, 0.5)',
       borderColor: 'rgba(75, 192, 192, 1)',
     },
   ],
 }));
 
+const yLabels = computed(() =>
+  habitsStore.getActiveHabits().map(habit => habit.name.toUpperCase())
+);
+
 // Chart Options
 const chartOptions = computed(() => ({
+  type: 'category',
   responsive: true,
   maintainAspectRatio: false,
   plugins: {
@@ -133,9 +165,7 @@ const chartOptions = computed(() => ({
     y: {
       type: 'category',
       title: { display: false, text: 'Habit' },
-      labels: habitsStore
-        .getActiveHabits()
-        .map(habit => habit.name.toUpperCase()),
+      labels: yLabels.value,
       ticks: {
         autoSkip: false,
         padding: 15,
@@ -150,25 +180,30 @@ const chartOptions = computed(() => ({
 const chartHeight = computed(
   () => `${habitsStore.getActiveHabits().length * 40}px`
 );
+const chartStyle = computed(() => ({
+  height: chartHeight.value,
+  width: '80%',
+}));
 </script>
 
 <template>
   <header>
     <h2>Habits history</h2>
   </header>
-  <div class="container-main chart">
+  <div class="container-chart">
     <Bubble
       :key="habitRecordsDataForChart.length"
       :data="chartData"
-      :options="chartOptions"
-      :style="{ height: chartHeight.value }"
+      :options="chartOptions as unknown as ChartOptions<'bubble'>"
+      :style="chartStyle"
     />
   </div>
 </template>
 
 <style scoped>
-.chart {
+.container-chart {
   max-width: 100%;
+  min-width: 320px;
   background-color: white;
   border-radius: 10px;
 }

@@ -1,4 +1,4 @@
-function pad(number) {
+function pad(number: number) {
   try {
     return number.toString().padStart(2, '0');
   } catch {
@@ -6,16 +6,17 @@ function pad(number) {
   }
 }
 
-export function dateToString(date) {
+export function dateToString(date: Date) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
-export function stringToDate(str) {
+export function stringToDate(str: string) {
   try {
     return new Date(str);
   } catch (error) {
-    throw Error('String is not valid date. Error', error);
+    throw new Error('String is not valid date. Error', { cause: error });
   }
 }
 
-export const isDateFromFuture = date => stringToDate(date) > new Date();
+export const isDateFromFuture = (date: string) =>
+  stringToDate(date) > new Date();

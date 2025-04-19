@@ -15,7 +15,7 @@ const props = defineProps({
 const habitId = props.habit.id;
 
 const route = useRoute();
-const date = ref(route.params.day);
+const date = ref(route.params.day as string);
 
 const isDone = ref(habitRecordsStore.isDone(habitId, date.value));
 
@@ -28,7 +28,8 @@ watch(isDone, () => {
 });
 
 watchEffect(() => {
-  date.value = route.params.day;
+  // Updates date and isDone in case of day (route.params.day) change
+  date.value = route.params.day as string;
   isDone.value = habitRecordsStore.isDone(habitId, date.value);
 });
 </script>
@@ -42,9 +43,9 @@ watchEffect(() => {
       type="checkbox"
       :id="habitId"
       v-model="isDone"
-      class="toggleCheckbox"
+      class="toggle-checkbox"
     />
-    <label :for="habitId" class="toggleContainer">
+    <label :for="habitId" class="toggle-container">
       <div>To do</div>
       <div>Done</div>
     </label>
@@ -61,11 +62,11 @@ watchEffect(() => {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   width: fit-content;
-  border: 3px solid rgb(69 68 68);
+  border: 3px solid var(--color-background-gray);
   border-radius: 20px;
-  background: rgb(69 68 68);
+  background: var(--color-background-gray);
   font-weight: bold;
-  color: rgb(69 68 68);
+  color: var(--color-background-gray);
   cursor: pointer;
 }
 
@@ -76,7 +77,7 @@ watchEffect(() => {
   height: 100%;
   left: 0%;
   border-radius: 20px;
-  background: rgb(255 54 84);
+  background: var(--color-text-red-2);
   transition: all 0.3s;
 }
 
@@ -88,6 +89,9 @@ watchEffect(() => {
 
 .toggle-checkbox:checked + .toggle-container::before {
   left: 50%;
-  background-color: rgb(105 166 126);
+
+  /* background-color: rgb(105 166 126); */
+  background-color: var(--color-green-1);
+  color: var(--vt-c-black-soft);
 }
 </style>

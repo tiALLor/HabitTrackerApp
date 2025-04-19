@@ -12,6 +12,9 @@ const hasHabits = computed(() => habitsStore.habitIds.length > 0);
 <template>
   <div class="container-local">
     <h1>Habits:</h1>
+    <div>
+      <NewHabit />
+    </div>
     <table v-if="hasHabits">
       <thead>
         <HabitTableHeader />
@@ -28,9 +31,6 @@ const hasHabits = computed(() => habitsStore.habitIds.length > 0);
         </tr>
       </tbody>
     </table>
-    <div>
-      <NewHabit />
-    </div>
   </div>
 </template>
 

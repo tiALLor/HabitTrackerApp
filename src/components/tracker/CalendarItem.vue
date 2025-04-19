@@ -1,24 +1,32 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import { dateToString } from '@/utils/dateUtils';
+import { dateToString, stringToDate } from '@/utils/dateUtils';
 import router from '@/router';
+import type { Ref } from 'vue';
+import type { Calendar } from 'v-calendar';
 
 const route = useRoute();
-const date = ref(route.params.day);
+const date = ref(route.params.day as string);
+const pickedDate: Ref<Date> = ref(stringToDate(date.value));
 
 watch(date, () => {
   router.push({
     name: 'habitTracker',
-    params: { day: dateToString(date.value) },
+    params: { day: date.value },
   });
 });
 
-const calendar = ref(null);
+watch(pickedDate, () => {
+  date.value = dateToString(pickedDate.value);
+});
+
+const calendar = ref<InstanceType<typeof Calendar> | null>(null);
 
 async function goToToday() {
-  date.value = new Date();
-  await calendar.value.move(new Date());
+  date.value = dateToString(new Date());
+  pickedDate.value = new Date();
+  if (calendar.value) await calendar.value.move(new Date());
 }
 </script>
 
@@ -32,7 +40,7 @@ async function goToToday() {
   <div>
     <VDatePicker
       ref="calendar"
-      v-model="date"
+      v-model="pickedDate"
       :max-date="new Date()"
       mode="date"
       is-required
@@ -42,16 +50,19 @@ async function goToToday() {
 
 <style scoped>
 button {
-  background-color: rgb(105 166 126);
+  background-color: var(--color-green-1);
+  color: var(--color-background-gray);
   border: none;
 
   /* border: 2px solid rgb(62, 49, 107); */
-  border-radius: 1rem;
+  border-radius: 20px;
   padding: 0.3rem;
   margin: 1rem;
   min-width: 5rem;
-  height: 1.8rem;
+  height: 2.2rem;
   font-weight: bold;
   place-items: center;
+  cursor: pointer;
+  font-size: 16px;
 }
 </style>
