@@ -33,6 +33,7 @@
   --color-background-gray: rgb(69 68 68);
   --color-text-red-1: rgb(255 0 0);
   --color-text-red-2: rgb(255 54 84);
+  --color-border-violet-1: rgb(62 49 107);
 }
 
 @media (prefers-color-scheme: dark) {

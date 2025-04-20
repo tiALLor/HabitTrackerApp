@@ -50,8 +50,9 @@ input {
     border-radius: 20px;
     padding: 0.3rem;
     margin: 1rem;
-    border: 2px solid rgb(62 49 107);
+    border: 3px solid var(-color-border-violet-1);
     min-width: 17rem;
+    border-style: solid;
   }
 }
 </style>

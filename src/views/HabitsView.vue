@@ -43,6 +43,7 @@ const hasHabits = computed(() => habitsStore.habitIds.length > 0);
 
 table {
   padding-left: 30px;
+  font-size: 20px;
 }
 
 th {
@@ -60,7 +61,7 @@ td {
 
 @media (width <= 600px) {
   table {
-    font-size: 14px;
+    font-size: 12px;
   }
 
   th,

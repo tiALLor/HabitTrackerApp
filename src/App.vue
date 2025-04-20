@@ -30,6 +30,10 @@ habitRecordsStore.getHabitRecordsFromLS();
 </template>
 
 <style>
+h1 {
+  font-size: x-large;
+}
+
 header {
   display: flex;
   place-items: center;
@@ -73,7 +77,7 @@ nav a:first-of-type {
 
 .container-grid {
   display: grid;
-  place-items: center;
+  place-items: end center;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px;
 }

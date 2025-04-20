@@ -1,11 +1,33 @@
 <script setup lang="ts">
+import { ref, computed, watchEffect } from 'vue';
+import { useRoute } from 'vue-router';
+import DatePickerItem from '@/components/tracker/DatePickerItem.vue';
 import CalendarItem from '@/components/tracker/CalendarItem.vue';
 import DayTracker from '@/components/tracker/TheDayTracker.vue';
 import TrackedHistory from '@/components/tracker/TrackedHistory.vue';
+import NotFoundView from './NotFoundView.vue';
+import { isMatch, isValid } from 'date-fns';
+
+const route = useRoute();
+const date = ref(route.params.day as string);
+
+const isValidDate = computed(
+  () => isValid(new Date(date.value)) && isMatch(date.value, 'yyyy-MM-dd')
+);
+
+watchEffect(() => {
+  date.value = route.params.day as string;
+});
 </script>
 
 <template>
-  <main class="container-main">
+  <div class="slider-container">
+    <DatePickerItem :date="date" />
+  </div>
+  <div v-if="!isValidDate">
+    <NotFoundView msg="Please provide a valid date" />
+  </div>
+  <main class="container-main" v-if="isValidDate">
     <div>
       <DayTracker />
     </div>
@@ -13,7 +35,7 @@ import TrackedHistory from '@/components/tracker/TrackedHistory.vue';
       <CalendarItem />
     </div>
   </main>
-  <div>
+  <div v-if="isValidDate">
     <TrackedHistory />
   </div>
 </template>
@@ -23,5 +45,27 @@ import TrackedHistory from '@/components/tracker/TrackedHistory.vue';
   display: inline-flex;
   place-items: center;
   flex-flow: column nowrap;
+}
+
+.slider-container {
+  display: flex;
+  margin: 5px;
+  width: 100%;
+  justify-content: center;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 1rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+}
+
+.slider-container::-webkit-scrollbar {
+  display: none; /* Chrome */
+}
+
+@media (width = 320px) {
+  .slider-container {
+    width: 260px;
+  }
 }
 </style>

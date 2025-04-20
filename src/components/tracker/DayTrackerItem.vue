@@ -38,7 +38,7 @@ watchEffect(() => {
   <div>
     {{ props.habit.name.toUpperCase() }}
   </div>
-  <div>
+  <div class="container-switch">
     <input
       type="checkbox"
       :id="habitId"
@@ -67,7 +67,6 @@ watchEffect(() => {
   background: var(--color-background-gray);
   font-weight: bold;
   color: var(--color-background-gray);
-  cursor: pointer;
 }
 
 .toggle-container::before {
@@ -93,5 +92,9 @@ watchEffect(() => {
   /* background-color: rgb(105 166 126); */
   background-color: var(--color-green-1);
   color: var(--vt-c-black-soft);
+}
+
+.container-switch {
+  place-items: center;
 }
 </style>

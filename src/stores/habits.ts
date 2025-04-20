@@ -18,7 +18,9 @@ const useHabitsStore = defineStore('habits', () => {
 
   const habitRecordsStore = useHabitRecordsStore();
 
-  const habitNames = computed(() => habits.value.map(habit => habit.name));
+  const habitNames = computed(() =>
+    habits.value.map(habit => habit.name.toLowerCase())
+  );
   const habitIds = computed(() => habits.value.map(habit => habit.id));
 
   function getHabitsFromLS() {
@@ -52,8 +54,10 @@ const useHabitsStore = defineStore('habits', () => {
   }
 
   function setHabitName(habit: Habit, newValue: string) {
-    habit.name = newValue;
-    saveHabitsToLS();
+    if (!habitNames.value.includes(newValue.toLowerCase())) {
+      habit.name = newValue;
+      saveHabitsToLS();
+    }
   }
 
   function removeHabit(habitId: string) {
@@ -63,11 +67,11 @@ const useHabitsStore = defineStore('habits', () => {
   }
 
   function addHabit(habitName: string, targetPerWeek = 0, iconUrl = '') {
-    if (!habitNames.value.includes(habitName)) {
+    if (!habitNames.value.includes(habitName.toLowerCase())) {
       const habitId = uuid4();
       const habit = {
         id: habitId,
-        name: habitName,
+        name: habitName.toLowerCase(),
         isActive: true,
         targetPerWeek,
         iconUrl,

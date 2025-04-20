@@ -22,7 +22,7 @@ watchEffect(() => {
 
 <template>
   <header v-if="hasHabits">
-    <h3>Record habits for {{ date }}</h3>
+    <h3 class="centered">Record habits for {{ date }}</h3>
   </header>
   <div class="container-grid" v-if="!isFutureDate">
     <div v-for="habit in habitsStore.getActiveHabits()" :key="habit.id">
@@ -42,5 +42,10 @@ watchEffect(() => {
 .red {
   color: var(--color-text-red-1);
   text-align: center;
+}
+
+.centered {
+  text-align: center;
+  text-wrap: nowrap;
 }
 </style>

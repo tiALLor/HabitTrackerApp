@@ -55,7 +55,7 @@ onClickOutside(inputRef, () => {
       id="edit_habit_name"
       name="edit_habit_name"
       ref="inputRef"
-      :value="props.habit.name"
+      :value="props.habit.name.toUpperCase()"
       @keyup.enter="handleNameUpdate"
     />
   </td>
@@ -162,10 +162,12 @@ input:checked + .slider::before {
 
 td {
   vertical-align: top;
+  min-height: 50px;
 }
 
 .habit {
   vertical-align: middle;
+  text-overflow: ellipsis;
 }
 
 @media (width <= 600px) {
@@ -198,6 +200,20 @@ td {
   input {
     min-width: 100px;
     max-width: 120px;
+  }
+
+  .habit {
+    max-width: 80px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (width <= 600px) {
+  .habit {
+    max-width: 70px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 </style>
