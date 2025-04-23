@@ -44,6 +44,7 @@ watchEffect(() => {
       :id="habitId"
       v-model="isDone"
       class="toggle-checkbox"
+      :aria-label="props.habit.name"
     />
     <label :for="habitId" class="toggle-container">
       <div>To do</div>
@@ -88,8 +89,6 @@ watchEffect(() => {
 
 .toggle-checkbox:checked + .toggle-container::before {
   left: 50%;
-
-  /* background-color: rgb(105 166 126); */
   background-color: var(--color-green-1);
   color: var(--vt-c-black-soft);
 }

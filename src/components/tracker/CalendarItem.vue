@@ -53,8 +53,6 @@ button {
   background-color: var(--color-green-1);
   color: var(--color-background-gray);
   border: none;
-
-  /* border: 2px solid rgb(62, 49, 107); */
   border-radius: 20px;
   padding: 0.3rem;
   margin: 1rem;

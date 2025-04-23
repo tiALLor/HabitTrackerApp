@@ -10,7 +10,7 @@ watch(errorCurrent, () => {
 </script>
 
 <template>
-  <div v-if="isDisplayed" class="error-toast">
+  <div v-if="isDisplayed" class="error-toast" aria-label="errorMsg">
     <button type="button" @click="isDisplayed = false">✖️</button>
     <div>
       {{ errorCurrent?.message }}
@@ -28,10 +28,9 @@ watch(errorCurrent, () => {
   position: fixed;
   z-index: 999;
   top: 40%;
-  left: 50%;
+  left: 10%;
   width: 80%;
   border-radius: 16px;
-  margin-left: -150px;
   border: 3px solid var(--color-border-violet-1);
 }
 

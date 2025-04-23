@@ -90,8 +90,9 @@ nav a:first-of-type {
   .container-main {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin: 2rem;
+    gap: 30px;
+    margin: 20px;
+    flex-grow: 0;
   }
 }
 </style>

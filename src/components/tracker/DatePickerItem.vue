@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue';
 import router from '@/router';
-import { computeDateList } from '@/components/tracker/DatePicker';
-import { getDay, format } from 'date-fns';
+import {
+  computeDateList,
+  getPickerDates,
+} from '@/components/tracker/DatePicker';
 
 const slider = ref<HTMLDivElement | null>(null);
 
@@ -12,27 +14,7 @@ const props = defineProps<{
 
 const dateList = computed(() => computeDateList(props.date));
 
-const weekDays = new Map([
-  [0, 'Sun'],
-  [1, 'Mon'],
-  [2, 'Tue'],
-  [3, 'Wed'],
-  [4, 'Thu'],
-  [5, 'Fri'],
-  [6, 'Sat'],
-]);
-
-const pickerDates = computed(() => {
-  const data = [];
-  for (let i = 0; i < dateList.value.length; i++) {
-    data.push({
-      date: format(dateList.value[i], 'dd-MM'),
-      weekDay: weekDays.get(getDay(dateList.value[i])),
-      fullDate: format(dateList.value[i], 'yyyy-MM-dd'),
-    });
-  }
-  return data;
-});
+const pickerDates = computed(() => getPickerDates(dateList.value));
 
 function slideLeft() {
   if (slider.value) {
@@ -91,6 +73,7 @@ onMounted(() => {
   transition: 0.3s ease;
   box-sizing: content-box;
   scroll-snap-align: start;
+  cursor: pointer;
 }
 
 .card:hover {

@@ -1,4 +1,4 @@
-import { addDays, subDays, format } from 'date-fns';
+import { addDays, subDays, format, getDay } from 'date-fns';
 
 function computeDateList(dateStr: string) {
   const list = [];
@@ -17,4 +17,26 @@ function computeDateList(dateStr: string) {
   return list;
 }
 
-export { computeDateList };
+const weekDays = new Map([
+  [0, 'Sun'],
+  [1, 'Mon'],
+  [2, 'Tue'],
+  [3, 'Wed'],
+  [4, 'Thu'],
+  [5, 'Fri'],
+  [6, 'Sat'],
+]);
+
+function getPickerDates(dateList: Date[]) {
+  const data = [];
+  for (let i = 0; i < dateList.length; i++) {
+    data.push({
+      date: format(dateList[i], 'dd-MM'),
+      weekDay: weekDays.get(getDay(dateList[i])),
+      fullDate: format(dateList[i], 'yyyy-MM-dd'),
+    });
+  }
+  return data;
+}
+
+export { computeDateList, getPickerDates };

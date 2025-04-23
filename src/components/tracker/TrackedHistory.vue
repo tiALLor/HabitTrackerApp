@@ -58,8 +58,8 @@ onUnmounted(() => {
 
 const bubbleSize: ComputedRef<number> = computed(() => {
   if (screenWidth.value < 600) return 8;
-  if (screenWidth.value < 1024) return 12;
-  return 16;
+  if (screenWidth.value < 1024) return 10;
+  return 12;
 });
 
 const dateList = computed(() => computeDateList(date.value));
@@ -119,8 +119,10 @@ const chartStyle = computed(() => ({
 <style scoped>
 .container-chart {
   max-width: 100%;
-  min-width: 320px;
+  min-width: 90vw;
+  min-height: 100px;
   background-color: white;
   border-radius: 10px;
+  border: 2px solid black;
 }
 </style>

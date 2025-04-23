@@ -6,8 +6,8 @@ defineProps<{
 
 <template>
   <div>
-    <h1>404 - Page Not Found</h1>
-    <div v-if="msg">
+    <h1 aria-label="page title">404 - Page Not Found</h1>
+    <div v-if="msg" role="alertdialog">
       {{ msg }}
     </div>
     <br />

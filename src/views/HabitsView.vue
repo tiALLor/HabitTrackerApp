@@ -11,7 +11,7 @@ const hasHabits = computed(() => habitsStore.habitIds.length > 0);
 </script>
 <template>
   <div class="container-local">
-    <h1>Habits:</h1>
+    <h1 aria-label="page title">Habits:</h1>
     <div>
       <NewHabit />
     </div>
@@ -27,6 +27,7 @@ const hasHabits = computed(() => habitsStore.habitIds.length > 0);
               newValue => habitsStore.setActiveHabit(habit, newValue)
             "
             @update_name="newValue => habitsStore.setHabitName(habit, newValue)"
+            @do_delete="habitsStore.removeHabit(habit.id)"
           />
         </tr>
       </tbody>

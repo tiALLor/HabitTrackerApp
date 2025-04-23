@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import { onClickOutside } from '@vueuse/core';
-import useHabitsStore from '@/stores/habits';
-
-const habitsStore = useHabitsStore();
 
 const props = defineProps({
   habit: {
@@ -12,7 +9,7 @@ const props = defineProps({
   },
 });
 
-const emit = defineEmits(['update_isActive', 'update_name']);
+const emit = defineEmits(['update_isActive', 'update_name', 'do_delete']);
 
 const isEdit = ref(false);
 
@@ -30,6 +27,9 @@ function handleNameUpdate(event: KeyboardEvent) {
     isEdit.value = !isEdit.value;
   }
 }
+function handleDelete() {
+  emit('do_delete');
+}
 
 const inputRef = ref(null);
 
@@ -40,7 +40,12 @@ onClickOutside(inputRef, () => {
 </script>
 
 <template>
-  <td v-if="!isEdit" :class="{ disabled: !props.habit.isActive }" class="habit">
+  <td
+    v-if="!isEdit"
+    :class="{ disabled: !props.habit.isActive }"
+    class="habit"
+    aria-label=" {{ habit.name }}"
+  >
     {{ habit.name.toUpperCase() }}
   </td>
   <td v-if="!isEdit">
@@ -72,7 +77,7 @@ onClickOutside(inputRef, () => {
   </td>
   <td v-if="isDelete" class="cell">
     <button type="button" @click="isDelete = !isDelete">❌</button>
-    <button type="button" @click="habitsStore.removeHabit(habit.id)">✔️</button>
+    <button type="button" @click="handleDelete">✔️</button>
   </td>
 </template>
 
@@ -85,7 +90,7 @@ button {
   background-color: var(--color-green-2);
   border: none;
   border-radius: 1rem;
-  padding: 0.3rem;
+  padding: 0;
   min-width: 5rem;
   height: 1.8rem;
   font-weight: bold;
@@ -96,7 +101,7 @@ input {
   font-size: 1rem;
   border-radius: 1rem;
   padding: 0.3rem;
-  border: none;
+  border: 1px solid black;
   min-width: 170px;
   max-width: 180px;
 }
@@ -109,9 +114,6 @@ input {
 }
 
 .switch input {
-  /* opacity: 0;
-  width: 0;
-  height: 0; */
   display: none;
 }
 
@@ -175,6 +177,7 @@ td {
     padding: 0;
     min-width: 3rem;
     height: 1.8rem;
+    top: 0.1rem;
   }
 
   .switch {
@@ -204,14 +207,6 @@ td {
 
   .habit {
     max-width: 80px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-}
-
-@media (width <= 600px) {
-  .habit {
-    max-width: 70px;
     overflow: hidden;
     text-overflow: ellipsis;
   }

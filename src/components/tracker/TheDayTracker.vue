@@ -22,18 +22,20 @@ watchEffect(() => {
 
 <template>
   <header v-if="hasHabits">
-    <h3 class="centered">Record habits for {{ date }}</h3>
+    <h3 class="centered" aria-label="page title">
+      Record habits for {{ date }}
+    </h3>
   </header>
   <div class="container-grid" v-if="!isFutureDate">
     <div v-for="habit in habitsStore.getActiveHabits()" :key="habit.id">
       <DayTrackerItem :habit />
     </div>
   </div>
-  <div v-if="!hasHabits" class="red">
+  <div v-if="!hasHabits" class="red" aria-label="hasNoHabits">
     <h3>Please add Habit in Habits Tab</h3>
     No tracked habits
   </div>
-  <div v-if="isFutureDate" class="red">
+  <div v-if="isFutureDate" class="red" aria-label="isFutureDate">
     Date from the future. Please choice valid date.
   </div>
 </template>
