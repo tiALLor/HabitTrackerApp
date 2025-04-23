@@ -21,6 +21,7 @@ const useHabitsStore = defineStore('habits', () => {
   const habitNames = computed(() =>
     habits.value.map(habit => habit.name.toLowerCase())
   );
+
   const habitIds = computed(() => habits.value.map(habit => habit.id));
 
   function getHabitsFromLS() {
