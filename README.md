@@ -1,64 +1,99 @@
-# f_proj_habit_app_TS
+# Habit Tracker App
 
-This template should help get you started developing with Vue 3 in Vite.
+A **Habit Tracker App** built with Vue 3, TypeScript, Pinia, and Chart.js. This app helps users track their habits, visualize progress, and manage their goals effectively.
 
-## Recommended IDE Setup
+---
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Features
 
-## Type Support for `.vue` Imports in TS
+- **Habit Management**: Add, edit, activate/deactivate, and delete habits.
+- **Progress Visualization**: View habit history using a bubble chart powered by Chart.js.
+- **Local Storage Integration**: Automatically saves and loads habits and records from the browser's local storage.
+- **Responsive Design**: Optimized for both desktop and mobile devices.
+- **Error Handling**: Displays error messages for invalid operations.
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+---
 
-## Customize configuration
+## Technologies Used
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+- **Vue 3**: Frontend framework for building the user interface.
+- **TypeScript**: Strongly typed JavaScript for better code quality.
+- **Pinia**: State management for managing habits and records.
+- **Chart.js**: For rendering interactive bubble charts.
+- **date-fns**: For date formatting and manipulation.
+- **uuid**: For generating unique IDs for habits.
 
-## Project Setup
+---
 
-```sh
-npm install
-```
+## Installation
 
-### Compile and Hot-Reload for Development
+1. Clone the repository:
 
-```sh
-npm run dev
-```
+   ```bash
+   git clone https://github.com/your-username/habit-tracker-app.git
+   cd habit-tracker-app
 
-### Type-Check, Compile and Minify for Production
+   ```
 
-```sh
-npm run build
-```
+2. Install dependencies:
+   npm install
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+3. Run the development server:
+   npm run serve
 
-```sh
-npm run test:unit
-```
+4. Open the app in your browser:
+   http://localhost:8080
 
-### Run End-to-End Tests with [Playwright](https://playwright.dev)
+## Project Structure
 
-```sh
-# Install browsers for the first run
-npx playwright install
+src/
+├── components/
+│ ├── tracker/
+│ │ ├── TrackedHistory.vue # Bubble chart for habit history
+│ │ ├── DatePicker.vue # Date picker for selecting date ranges
+│ ├── ErrorToast.vue # Error notification component
+├── stores/
+│ ├── habits.ts # Pinia store for managing habits
+│ ├── habitRecords.ts # Pinia store for managing habit records
+│ ├── errors.ts # Error handling store
+├── App.vue # Main app component
+├── main.ts # App entry point
+├── router.ts # Vue Router configuration
 
-# When testing on CI, must build the project first
-npm run build
+## Key Files
 
-# Runs the end-to-end tests
-npm run test:e2e
-# Runs the tests only on Chromium
-npm run test:e2e -- --project=chromium
-# Runs the tests of a specific file
-npm run test:e2e -- tests/example.spec.ts
-# Runs the tests in debug mode
-npm run test:e2e -- --debug
-```
+**src/stores/habits.ts**
 
-### Lint with [ESLint](https://eslint.org/)
+Manages the list of habits and their states. Key functions include:
 
-```sh
-npm run lint
-```
+- getHabitsFromLS(): Loads habits from local storage.
+- saveHabitsToLS(): Saves habits to local storage.
+- addHabit(): Adds a new habit.
+- removeHabit(): Removes a habit.
+- setActiveHabit(): Activates or deactivates a habit.
+
+**src/components/tracker/TrackedHistory.vue**
+Displays a bubble chart of habit history using Chart.js. Key features:
+
+- Dynamically adjusts bubble size based on screen width.
+- Uses computed properties to generate chart data and options.
+
+## Usage
+
+1. Add a Habit:
+
+- Navigate to the "Habits" page.
+- Enter a habit name and optional target per week.
+- Click "Add Habit".
+
+2. Track Progress:
+
+- View the "History" page to see a bubble chart of your habits.
+
+3. Edit or Remove Habits:
+
+- Use the habit list to edit names, activate/deactivate, or delete habits.
+
+## License
+
+This project is licensed under the MIT License. See the LICENSE file for details.
