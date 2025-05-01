@@ -1,10 +1,13 @@
-import { addDays, subDays, format, getDay } from 'date-fns';
+import { setError } from '@/stores/errors';
+import { addDays, subDays, format, getDay, isValid } from 'date-fns';
 
 function computeDateList(dateStr: string) {
   const list = [];
   const formattedToday = format(new Date(), 'yyyy-MM-dd');
 
-  if (dateStr === formattedToday) {
+  if (!isValid(new Date(dateStr))) {
+    setError(new Error(`Date ${dateStr} is not valid date`));
+  } else if (dateStr === formattedToday) {
     for (let i = 6; i >= 0; i -= 1) {
       list.push(subDays(new Date(dateStr), i));
     }
@@ -29,12 +32,16 @@ const weekDays = new Map([
 
 function getPickerDates(dateList: Date[]) {
   const data = [];
-  for (let i = 0; i < dateList.length; i++) {
-    data.push({
-      date: format(dateList[i], 'dd-MM'),
-      weekDay: weekDays.get(getDay(dateList[i])),
-      fullDate: format(dateList[i], 'yyyy-MM-dd'),
-    });
+  try {
+    for (let i = 0; i < dateList.length; i++) {
+      data.push({
+        date: format(dateList[i], 'dd-MM'),
+        weekDay: weekDays.get(getDay(dateList[i])),
+        fullDate: format(dateList[i], 'yyyy-MM-dd'),
+      });
+    }
+  } catch (error) {
+    setError(new Error(`Error in getPickerDates ${error}`));
   }
   return data;
 }

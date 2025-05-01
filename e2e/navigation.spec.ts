@@ -57,5 +57,6 @@ test.describe('navigation to tracker', () => {
     const futureDayStr = format(futureDay, 'yyyy-MM-dd');
     await page.goto(`/day/${futureDayStr}`);
     await expect(page.getByLabel('isFutureDate')).toBeVisible();
+    await expect(page.getByLabel('date-picker')).toBeHidden();
   });
 });

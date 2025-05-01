@@ -15,7 +15,7 @@ const useHabitRecordsStore = defineStore('habitRecords', () => {
     try {
       return habitRecords.value.map(habitRecord => habitRecord.id);
     } catch (error) {
-      setError(new Error(`HabitRecords) are corrupted, ${error}`));
+      setError(new Error(`HabitRecords are corrupted, ${error}`));
       return [];
     }
   });

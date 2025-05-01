@@ -7,6 +7,7 @@ import DayTracker from '@/components/tracker/TheDayTracker.vue';
 import TrackedHistory from '@/components/tracker/TrackedHistory.vue';
 import NotFoundView from './NotFoundView.vue';
 import { isMatch, isValid } from 'date-fns';
+import { stringToDate } from '@/utils/dateUtils';
 
 const route = useRoute();
 const date = ref(route.params.day as string);
@@ -18,11 +19,13 @@ const isValidDate = computed(
 watchEffect(() => {
   date.value = route.params.day as string;
 });
+
+const isFutureDate = computed(() => stringToDate(date.value) > new Date());
 </script>
 
 <template>
-  <div class="slider-container">
-    <DatePickerItem :date="date" />
+  <div class="slider-container" v-if="!isFutureDate">
+    <DatePickerItem :date="date" aria-label="date-picker" />
   </div>
   <div v-if="!isValidDate">
     <NotFoundView msg="Please provide a valid date" />

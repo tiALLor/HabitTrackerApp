@@ -21,7 +21,7 @@ watchEffect(() => {
 </script>
 
 <template>
-  <header v-if="hasHabits">
+  <header v-if="hasHabits && !isFutureDate">
     <h3 class="centered" aria-label="page title">
       Record habits for {{ date }}
     </h3>
@@ -35,7 +35,7 @@ watchEffect(() => {
     <h3>Please add Habit in Habits Tab</h3>
     No tracked habits
   </div>
-  <div v-if="isFutureDate" class="red" aria-label="isFutureDate">
+  <div v-if="isFutureDate" class="red padded" aria-label="isFutureDate">
     Date from the future. Please choice valid date.
   </div>
 </template>
@@ -49,5 +49,9 @@ watchEffect(() => {
 .centered {
   text-align: center;
   text-wrap: nowrap;
+}
+
+.padded {
+  padding: 25px 0;
 }
 </style>
